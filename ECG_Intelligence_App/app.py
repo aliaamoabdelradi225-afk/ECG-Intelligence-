@@ -468,10 +468,8 @@ ALGORITHMS = [
 with st.sidebar:
     st.header("Model configuration")
     algorithm = st.selectbox("Choose an algorithm", ALGORITHMS, index=ALGORITHMS.index("XGBoost"))
-    st.caption("Default model: XGBoost (pre-trained). Project evaluation: 95.30% accuracy and 82.76% Macro F1.")
     if "default_model_load_error" in st.session_state:
         st.warning("The pre-trained XGBoost model could not be loaded. Use Train selected model to create a new model.")
-    st.caption("Parameters are applied when the model is trained. Select another algorithm or change these values, then train to apply your choices.")
     params = {}
     if algorithm == "Logistic Regression":
         params["C"] = st.number_input("C", 0.001, 1000.0, 1.0, step=0.1)
